@@ -1,0 +1,113 @@
+/* ===== PRINT STYLES — Fire Brigade Management System ===== */
+@media print {
+    /* Hide non-printable elements */
+    .sidebar,
+    .btn-primary,
+    .btn-delete,
+    .btn-sm,
+    .btn-filter,
+    .btn-logout,
+    .form-card,
+    .filter-row,
+    .page-header .date-badge,
+    button {
+        display: none !important;
+    }
+
+    /* Reset layout for print */
+    body {
+        background: white !important;
+        display: block !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 10px !important;
+    }
+
+    /* Page header styling for print */
+    .page-header {
+        border-bottom: 2px solid #c0392b;
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+    .page-header h1 {
+        font-size: 18px !important;
+        color: #c0392b !important;
+    }
+
+    /* Print header with org details */
+    .main-content::before {
+        content: "HVF Fire Brigade Section — Digital Management System";
+        display: block;
+        font-size: 11px;
+        color: #666;
+        text-align: right;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 4px;
+    }
+
+    /* Table for print */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+    }
+    .data-table th {
+        background: #c0392b !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 6px 8px !important;
+        font-size: 10px !important;
+    }
+    .data-table td {
+        padding: 5px 8px !important;
+        border: 1px solid #ddd !important;
+        font-size: 11px !important;
+    }
+    .data-table tr:nth-child(even) td {
+        background: #f9f9f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Badges */
+    .badge {
+        border: 1px solid #999 !important;
+        background: white !important;
+        color: black !important;
+        font-size: 9px !important;
+    }
+
+    /* Table card */
+    .table-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+        padding: 10px !important;
+    }
+
+    /* Charts — hide on print (tables are enough) */
+    .charts-row,
+    .stats-grid {
+        display: none !important;
+    }
+
+    /* Footer for printed pages */
+    .table-card::after {
+        content: "Printed on: " attr(data-print-date) " | HVF Fire Brigade Section";
+        display: block;
+        font-size: 9px;
+        color: #999;
+        text-align: right;
+        margin-top: 8px;
+        border-top: 1px solid #eee;
+        padding-top: 4px;
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 15mm 10mm;
+    }
+}
